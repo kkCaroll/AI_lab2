@@ -8,6 +8,7 @@ SYSTEM = (
 
 
 def router_prompt(problem: str) -> str:
+    """自研模型确定难度，要求固定格式且不许展开推理，避免路由本身消耗预算"""
     return (
         f"{problem}\n\n"
         "Estimate the difficulty of this problem on a scale from 1 to 5, "
@@ -20,6 +21,7 @@ def router_prompt(problem: str) -> str:
 
 
 def decompose_prompt(problem: str) -> str:
+    """拆解步骤，不求解，限 120 词控制调用成本"""
     return (
         f"{problem}\n\n"
         "Break this problem into 2 to 5 ordered subgoals that a solver can follow. "
@@ -28,6 +30,7 @@ def decompose_prompt(problem: str) -> str:
 
 
 def solver_prompt(problem: str, plan: str = "") -> str:
+    """解决问题，其中方案来自 Planner，简单题没有方案时退回纯 CoT 提示"""
     if plan:
         return (
             f"{problem}\n\n"
@@ -43,6 +46,7 @@ def solver_prompt(problem: str, plan: str = "") -> str:
 
 
 def verify_prompt(problem: str, solution: str, subgoals: str = "") -> str:
+    """固定三段输出，便于正则解析判定与置信度"""
     extra = ""
     if subgoals:
         extra = (

@@ -1,5 +1,6 @@
 """提示词模板，六种方法共用同一答案格式约束。"""
 
+# 共用前缀，只规定作答风格与答案格式，不涉及具体方法
 SYSTEM = (
     "You are a careful mathematical problem solver. "
     "Reason rigorously and keep the final answer as a single expression. "
@@ -8,6 +9,7 @@ SYSTEM = (
 
 
 def direct_prompt(problem: str) -> str:
+    """明确禁止推理，保证下界方法确实不走思维链"""
     return (
         f"{problem}\n\n"
         "Give only the final answer, enclosed in \\boxed{}. Do not show reasoning."
@@ -23,6 +25,7 @@ def cot_prompt(problem: str) -> str:
 
 
 def critique_prompt(problem: str, solution: str) -> str:
+    """自评结果以首行是否为 CORRECT 判定，据此决定是否提前停止"""
     return (
         f"Problem:\n{problem}\n\n"
         f"Proposed solution:\n{solution}\n\n"
@@ -34,6 +37,7 @@ def critique_prompt(problem: str, solution: str) -> str:
 
 
 def revise_prompt(problem: str, solution: str, critique: str) -> str:
+    """给出修改后的完整答案"""
     return (
         f"Problem:\n{problem}\n\n"
         f"Proposed solution:\n{solution}\n\n"
@@ -44,6 +48,7 @@ def revise_prompt(problem: str, solution: str, critique: str) -> str:
 
 
 def debate_round_prompt(problem: str, responses: list[tuple[str, str]]) -> str:
+    """上一轮三份完整解答全部传给每个智能体，输入 token 由此线性增长"""
     shown = "\n\n".join(f"Agent {name}:\n{text}" for name, text in responses)
     return (
         f"Problem:\n{problem}\n\n"

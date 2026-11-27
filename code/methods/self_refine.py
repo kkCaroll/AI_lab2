@@ -25,6 +25,7 @@ def solve(problem: str) -> dict:
         prompt_tokens += c["prompt_tokens"]
         completion_tokens += c["completion_tokens"]
         calls += 1
+        # 至少修改一轮，否则该方法退化为 CoT
         if round_idx > 0 and _is_correct(c["content"]):
             break
         r = chat([{"role": "system", "content": SYSTEM},

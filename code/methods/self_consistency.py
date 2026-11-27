@@ -10,6 +10,7 @@ SAMPLES = 5
 
 
 def vote(answers: list[str]) -> str:
+    """空答案不参与投票，并列时取最先出现的答案"""
     answers = [a for a in answers if a]
     if not answers:
         return ""
@@ -18,7 +19,7 @@ def vote(answers: list[str]) -> str:
     for answer in answers:
         if counts[answer] == best:
             return answer
-    return answers[0]
+    return answers[0]  # 实际不可达
 
 
 def solve(problem: str) -> dict:
@@ -27,6 +28,7 @@ def solve(problem: str) -> dict:
     outputs, answers = [], []
     prompt_tokens = completion_tokens = 0
     for _ in range(SAMPLES):
+        # 同一提示词独立调用五次，先规范化再计数
         r = chat(messages)
         outputs.append(r["content"])
         answers.append(normalize(extract_answer(r["content"])))

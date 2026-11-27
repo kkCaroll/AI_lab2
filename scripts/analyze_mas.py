@@ -17,6 +17,7 @@ def main() -> None:
     records = load_records(path)
     references = load_references()
 
+    # trace 与 meta 中的字段由自研系统在运行时写入
     meta = [r.get("meta", {}) for r in records]
     difficulties = Counter(m.get("difficulty") for m in meta)
     skills = Counter(s for m in meta for s in m.get("skills_used", []))

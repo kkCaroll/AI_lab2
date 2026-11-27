@@ -9,6 +9,7 @@ from code.common.llm import chat
 
 
 def main() -> None:
+    """加 --data 时顺带检查数据集能否加载"""
     if "--data" in sys.argv:
         from datasets import load_dataset
 

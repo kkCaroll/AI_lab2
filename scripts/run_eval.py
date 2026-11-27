@@ -42,6 +42,7 @@ def main() -> None:
     parser.add_argument("--out-dir", default="results/raw")
     args = parser.parse_args()
 
+    # 全量运行不加参数，试点用 --per-level 各难度取若干题
     problems = load_problems()
     if args.per_level:
         problems = stratified(problems, args.per_level)

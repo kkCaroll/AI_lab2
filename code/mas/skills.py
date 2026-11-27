@@ -5,7 +5,8 @@ from . import prompts
 
 
 def decompose(problem: str) -> dict:
-    """子目标分解，供 Planner 调用。"""
+    """把题目拆成 2 到 5 个有序子目标，供 Verifier 核对解答是否覆盖。"""
+    # 只产出子目标，不求解，限制输出长度以省预算
     return chat(
         [{"role": "system", "content": prompts.SYSTEM},
          {"role": "user", "content": prompts.decompose_prompt(problem)}],
@@ -14,7 +15,8 @@ def decompose(problem: str) -> dict:
 
 
 def substitute_check(problem: str, answer: str) -> dict:
-    """候选答案代回检验，供 Verifier 调用。"""
+    """把候选答案代回题目的条件做检验，只在难题且判定通过后调用。"""
+    # 只回答是否通过并给出理由，不重写解答
     return chat(
         [{"role": "system", "content": prompts.SYSTEM},
          {"role": "user", "content": prompts.substitute_prompt(problem, answer)}],

@@ -6,3 +6,4 @@ results/
 REPORT/*.aux
 REPORT/*.log
 REPORT/*.out
+~$*

@@ -12,6 +12,7 @@ from code.mas.system import solve
 
 
 def show(trace: list[dict], answer: str, tokens: tuple[int, int]) -> None:
+    """逐条打印角色输出与传给下一位的内容，现场验收按此讲解"""
     for i, step in enumerate(trace, 1):
         print(f"\n[{i}] {step['step']}")
         for key in ("plan", "checked", "candidate", "feedback", "verdict", "confidence"):
@@ -32,6 +33,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.replay:
+        # 回放不调用接口，断网时也能演示
         with open(args.file, encoding="utf-8") as f:
             for line in f:
                 rec = json.loads(line)

@@ -10,6 +10,7 @@ _client = None
 
 
 def get_client() -> OpenAI:
+    """复用同一个客户端，避免每次调用重新建立连接"""
     global _client
     if _client is None:
         if not API_KEY:
@@ -20,7 +21,9 @@ def get_client() -> OpenAI:
 
 def chat(messages: list[dict], retries: int = 3, **override) -> dict:
     """单次调用，返回 content 与 prompt/completion token 数。"""
+    # 方法可覆盖解码参数，例如 Verifier 只需短回复
     params = {**DECODE, **override}
+    # 该开关必须走 extra_body，不能直接放进请求体
     enable_thinking = params.pop("enable_thinking", False)
     for attempt in range(retries):
         try:
@@ -32,6 +35,7 @@ def chat(messages: list[dict], retries: int = 3, **override) -> dict:
                 **params,
             )
             msg = resp.choices[0].message
+            # token 用量由接口返回，评测阶段直接累加
             return {
                 "content": msg.content or "",
                 "reasoning": getattr(msg, "reasoning_content", None),
@@ -39,6 +43,7 @@ def chat(messages: list[dict], retries: int = 3, **override) -> dict:
                 "completion_tokens": resp.usage.completion_tokens,
             }
         except Exception:
+            # 失败重试三次，间隔按指数增长
             if attempt == retries - 1:
                 raise
             time.sleep(2**attempt)

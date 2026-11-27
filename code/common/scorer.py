@@ -32,12 +32,14 @@ def evaluate(
 
     for rec in records:
         uid = rec["unique_id"]
+        # 空答案按错处理，不剔除，保证分母恒为 500
         ok = bool(rec.get("answer")) and is_equal(rec["answer"], references.get(uid, ""))
         level = str(rec.get("level", levels.get(uid, "")))
         if level in per_level:
             per_level[level][1] += 1
             per_level[level][0] += int(ok)
         correct_total += int(ok)
+        # token 按题累加，最后除以总题数得到平均每题
         token_in += rec.get("prompt_tokens", 0)
         token_out += rec.get("completion_tokens", 0)
         if rec.get("failure") in failures:

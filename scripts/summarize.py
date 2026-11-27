@@ -18,6 +18,7 @@ def main() -> None:
     parser.add_argument("--total", type=int, default=500)
     args = parser.parse_args()
 
+    # 标准答案只在统计阶段读取，不进入任何提示词
     problems = load_problems()
     levels = {p["unique_id"]: str(p["level"]) for p in problems}
     references = load_references()

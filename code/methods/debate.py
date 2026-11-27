@@ -19,6 +19,7 @@ def solve(problem: str) -> dict:
     prompt_tokens = completion_tokens = calls = 0
     trace = []
 
+    # 首轮三个智能体各自独立作答
     with ThreadPoolExecutor(max_workers=len(AGENTS)) as pool:
         results = list(pool.map(lambda _: chat(_messages(cot_prompt(problem))), AGENTS))
     responses = {}
@@ -30,6 +31,7 @@ def solve(problem: str) -> dict:
         trace.append({"round": 1, "agent": name, "content": r["content"]})
 
     for round_idx in range(2, ROUNDS + 1):
+        # 每轮把上一轮的完整解答发给全部智能体，三条调用并行
         previous = [(name, responses[name]) for name in AGENTS]
 
         def ask(_name: str) -> dict:
@@ -45,8 +47,9 @@ def solve(problem: str) -> dict:
             completion_tokens += r["completion_tokens"]
             calls += 1
             trace.append({"round": round_idx, "agent": name, "content": r["content"]})
-        responses = updated
+        responses = updated   # 覆盖了旧值，因此每个智能体只能看到最近一轮的内容，不是全部历史
 
+    # 末轮三个答案规范化后多数票
     answers = [normalize(extract_answer(responses[name])) for name in AGENTS]
     return {
         "answer": vote(answers),
