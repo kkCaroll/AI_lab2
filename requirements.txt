@@ -2,6 +2,5 @@ openai>=3.0
 datasets>=5.0
 tqdm>=4.70
 python-dotenv>=1.2
-pandas>=2.0
-numpy>=2.0
-matplotlib>=3.8
+sympy>=1.12
+antlr4-python3-runtime==4.11.0

@@ -1,0 +1,43 @@
+method,subject,n,correct,accuracy
+direct,Algebra,124,51,0.4113
+direct,Counting & Probability,38,23,0.6053
+direct,Geometry,41,22,0.5366
+direct,Intermediate Algebra,97,36,0.3711
+direct,Number Theory,62,28,0.4516
+direct,Prealgebra,82,50,0.6098
+direct,Precalculus,56,25,0.4464
+cot,Algebra,124,118,0.9516
+cot,Counting & Probability,38,38,1.0
+cot,Geometry,41,39,0.9512
+cot,Intermediate Algebra,97,90,0.9278
+cot,Number Theory,62,61,0.9839
+cot,Prealgebra,82,71,0.8659
+cot,Precalculus,56,50,0.8929
+self_consistency,Algebra,124,119,0.9597
+self_consistency,Counting & Probability,38,38,1.0
+self_consistency,Geometry,41,37,0.9024
+self_consistency,Intermediate Algebra,97,92,0.9485
+self_consistency,Number Theory,62,61,0.9839
+self_consistency,Prealgebra,82,73,0.8902
+self_consistency,Precalculus,56,51,0.9107
+self_refine,Algebra,124,119,0.9597
+self_refine,Counting & Probability,38,38,1.0
+self_refine,Geometry,41,37,0.9024
+self_refine,Intermediate Algebra,97,90,0.9278
+self_refine,Number Theory,62,61,0.9839
+self_refine,Prealgebra,82,72,0.878
+self_refine,Precalculus,56,52,0.9286
+debate,Algebra,124,119,0.9597
+debate,Counting & Probability,38,38,1.0
+debate,Geometry,41,38,0.9268
+debate,Intermediate Algebra,97,92,0.9485
+debate,Number Theory,62,61,0.9839
+debate,Prealgebra,82,72,0.878
+debate,Precalculus,56,51,0.9107
+mas,Algebra,124,119,0.9597
+mas,Counting & Probability,38,37,0.9737
+mas,Geometry,41,36,0.878
+mas,Intermediate Algebra,97,89,0.9175
+mas,Number Theory,62,61,0.9839
+mas,Prealgebra,82,74,0.9024
+mas,Precalculus,56,52,0.9286
